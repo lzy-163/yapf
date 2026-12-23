@@ -9,11 +9,18 @@ on:
 
 jobs:
   build:
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner || matrix.os }}
     strategy:
       matrix:
         python-version: ["3.7", "3.11", "3.12"]  # no particular need for 3.9 or 3.10
         os: [macos-latest, ubuntu-latest, windows-latest]
+        include:
+        - python-version: "3.7"
+          os: ubuntu-latest
+          runner: ubuntu-22.04
+        - python-version: "3.7"
+          os: macos-latest
+          runner: macos-15-intel
     steps:
     - uses: actions/checkout@9bb56186c3b09b4f86b1c65136769dd318469633  # v4.1.2
     - name: Set up Python ${{ matrix.python-version }}
